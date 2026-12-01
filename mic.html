@@ -3,10 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Mic — Swift microphone tooling. Case study." />
-    <meta property="og:title" content="Mic · 2-2-100 Entertainment LLC" />
+    <meta name="description" content="MicBridge — Swift 6 audio bridge with iOS capture, macOS relay, and a CoreAudio driver. Case study." />
+    <meta property="og:title" content="MicBridge · 2-2-100 Entertainment LLC" />
+    <meta property="og:description" content="Swift 6 audio bridge: iOS capture, macOS relay, and a CoreAudio driver with PCM frame transport over Network.framework." />
     <meta property="og:type" content="article" />
-    <title>Mic · 2-2-100 Entertainment LLC</title>
+    <title>MicBridge · 2-2-100 Entertainment LLC</title>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"CreativeWork","name":"MicBridge","creator":{"@type":"Person","name":"Christopher Crawford"},"description":"Swift 6 audio bridge with iOS capture, macOS relay, and a CoreAudio driver."}
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -28,20 +32,27 @@
       <section class="section">
         <div class="container" style="max-width:800px">
           <p class="eyebrow">Case Study · Swift</p>
-          <h1 style="font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;margin:.25rem 0 1rem">Mic</h1>
-          <p class="section-sub">Swift-based microphone tooling with drivers, sources, and tests. Built as a Swift Package with a clean separation between drivers and core sources.</p>
+          <h1 style="font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;margin:.25rem 0 1rem">MicBridge</h1>
+          <p class="section-sub">A Swift 6 audio bridge that captures on iOS, relays on macOS, and exposes a CoreAudio driver so any app can use the stream as a microphone.</p>
           <div class="hero-actions" style="margin-top:1.5rem">
             <a class="btn btn-ghost" href="/work.html">← Back to work</a>
           </div>
-          <h2 style="margin-top:2.5rem">Highlights</h2>
+          <h2 style="margin-top:2.5rem">What it does</h2>
           <ul class="certs">
-            <li>Swift Package Manager project</li>
-            <li>Driver layer + source modules</li>
-            <li>Unit tests included</li>
+            <li>iOS capture app streams microphone audio to the Mac</li>
+            <li>macOS relay service receives and buffers the stream</li>
+            <li>CoreAudio AudioServerPlugIn driver presents it as a system input device</li>
+            <li>Custom PCM frame transport over Network.framework</li>
+          </ul>
+          <h2 style="margin-top:2rem">Engineering</h2>
+          <ul class="certs">
+            <li>Swift 6 concurrency with actor-isolated buffering</li>
+            <li>Driver, relay, and capture modules as a Swift Package</li>
+            <li>XCTest suite covering transport and buffering</li>
           </ul>
           <h2 style="margin-top:2rem">Tech</h2>
           <div class="chips" style="margin-top:.75rem">
-            <span>Swift</span><span>SPM</span><span>macOS</span>
+            <span>Swift 6</span><span>Swift Package Manager</span><span>CoreAudio</span><span>Network.framework</span><span>XCTest</span><span>iOS / macOS</span>
           </div>
         </div>
       </section>

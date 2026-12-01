@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Legal Intake — accounting and legal intake with fuzzy conflict screening. Case study." />
+    <meta property="og:title" content="Legal Intake · 2-2-100 Entertainment LLC" />
+    <meta property="og:description" content="Legal intake with fuzzy party-name conflict screening, severity classification, decision gating, and generated engagement letters." />
+    <meta property="og:type" content="article" />
+    <title>Legal Intake · 2-2-100 Entertainment LLC</title>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"CreativeWork","name":"Legal Intake","creator":{"@type":"Person","name":"Christopher Crawford"},"description":"Accounting and legal intake system with fuzzy conflict-of-interest screening."}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/index.html">2-2-100 <span>Entertainment</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+          <a href="/index.html">Home</a>
+          <a href="/services.html">Services</a>
+          <a href="/work.html">Work</a>
+          <a href="/about.html">About</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/contact.html" class="nav-cta">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="section">
+        <div class="container" style="max-width:800px">
+          <p class="eyebrow">Case Study · Cloud</p>
+          <h1 style="font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;margin:.25rem 0 1rem">Legal Intake</h1>
+          <p class="section-sub">An accounting and legal intake system that screens every new matter for conflicts before it can move forward, then generates the engagement letter from the intake state itself.</p>
+          <div class="hero-actions" style="margin-top:1.5rem">
+            <a class="btn btn-ghost" href="/work.html">← Back to work</a>
+          </div>
+          <h2 style="margin-top:2.5rem">What it does</h2>
+          <ul class="certs">
+            <li>Screens incoming party names against a firm register</li>
+            <li>Fuzzy matching with Levenshtein distance, Jaccard similarity, and token normalization</li>
+            <li>Classifies hits by severity and gates the decision until screening is complete</li>
+            <li>Generates engagement letters with conditional clauses per service line, fee structures, and trust-account terms</li>
+          </ul>
+          <h2 style="margin-top:2rem">Engineering</h2>
+          <ul class="certs">
+            <li>Roughly 4k lines, vanilla JavaScript with no framework</li>
+            <li>Screening pipeline separated from intake state so gating is enforceable</li>
+          </ul>
+          <h2 style="margin-top:2rem">Tech</h2>
+          <div class="chips" style="margin-top:.75rem">
+            <span>JavaScript</span><span>Vanilla JS</span><span>Levenshtein</span><span>Jaccard Similarity</span><span>HTML / CSS</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container"><p>© 2-2-100 Entertainment LLC. Built with care in Tacoma, WA.</p></div></footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
