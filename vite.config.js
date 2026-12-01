@@ -20,6 +20,7 @@ export default defineConfig({
         mic: resolve(root, 'mic.html'),
         kindeaudit: resolve(root, 'kinde-audit.html'),
         quotedesk: resolve(root, 'quotedesk.html'),
+        bloomstone: resolve(root, 'bloomstone.html'),
         legalintake: resolve(root, 'legal-intake.html'),
         malwarescanner: resolve(root, 'malware-scanner.html'),
       },
