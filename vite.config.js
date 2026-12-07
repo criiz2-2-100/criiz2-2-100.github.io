@@ -12,6 +12,7 @@ export default defineConfig({
         work: resolve(root, 'work.html'),
         about: resolve(root, 'about.html'),
         contact: resolve(root, 'contact.html'),
+        inbox: resolve(root, 'inbox.html'),
         blog: resolve(root, 'blog.html'),
         demo: resolve(root, 'demo.html'),
         gtrtone: resolve(root, 'gtrtone.html'),

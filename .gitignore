@@ -3,3 +3,10 @@ dist
 .DS_Store
 *.log
 *.png
+.env
+.env.local
+.dev.vars
+public/knowledge.json
+worker.bundle.js
+
+.secrets/

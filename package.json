@@ -5,10 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "build:worker": "node scripts/build-worker.mjs",
+    "build": "npm run build:worker && node scripts/build-knowledge.mjs && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "check:chat": "node scripts/check-chat.js"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "vite": "^8.3.0"
+  },
+  "dependencies": {
+    "@freebuff/auth": "^0.1.0"
   }
 }

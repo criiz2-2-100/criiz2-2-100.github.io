@@ -1,4 +1,5 @@
 import './style.css'
+import './chat-widget.js'
 
 const toggle = document.querySelector('.nav-toggle')
 const links = document.getElementById('navLinks')
@@ -43,17 +44,78 @@ if (workGrid && workFilters) {
   render()
 }
 
-// Contact form -> mailto
+// Contact form -> worker (stored in D1, announced in Discord).
 const contactForm = document.getElementById('contactForm')
 if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault()
+  const status = document.getElementById('formStatus')
+  const submit = contactForm.querySelector('button[type="submit"]')
+  const loadedAt = Date.now()
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+  const setStatus = (text, isError = false) => {
+    if (!status) return
+    status.textContent = text
+    status.classList.toggle('form-error', isError)
+  }
+
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault()
+    if (contactForm.dataset.sending === 'true') return
+
     const data = new FormData(contactForm)
-    const subject = encodeURIComponent(`New project inquiry: ${data.get('type')}`)
-    const body = encodeURIComponent(`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nType: ${data.get('type')}\n\n${data.get('message')}`)
-    window.location.href = `mailto:tidallchris2@gmail.com?subject=${subject}&body=${body}`
-    const status = document.getElementById('formStatus')
-    if (status) status.textContent = 'Opening your email client…'
+    const payload = {
+      name: String(data.get('name') || '').trim(),
+      email: String(data.get('email') || '').trim(),
+      type: String(data.get('type') || '').trim(),
+      message: String(data.get('message') || '').trim(),
+      company_website: String(data.get('company_website') || ''),
+      page: location.pathname,
+      elapsedMs: Date.now() - loadedAt,
+    }
+
+    if (payload.name.length < 2) return setStatus('Please add your name.', true)
+    if (!EMAIL_RE.test(payload.email)) return setStatus('Please add a valid email address.', true)
+    if (payload.message.length < 5) return setStatus('Please add a short project note.', true)
+
+    const label = submit ? submit.textContent : ''
+    contactForm.dataset.sending = 'true'
+    if (submit) {
+      submit.disabled = true
+      submit.textContent = 'Sending…'
+    }
+    setStatus('Sending your message…')
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      const result = await response.json().catch(() => ({}))
+
+      if (!response.ok) {
+        if (response.status === 429) throw new Error('rate_limited')
+        if (result.error === 'delivery_failed') throw new Error('delivery_failed')
+        throw new Error(result.error || 'request_failed')
+      }
+
+      contactForm.reset()
+      setStatus('Thanks — your message is with Christopher. He will reply to the email you provided.')
+    } catch (error) {
+      if (error.message === 'rate_limited') {
+        setStatus('That is a few messages too many for now. Please try again in an hour, or email tidallchris2@gmail.com.', true)
+      } else if (error.message === 'delivery_failed') {
+        setStatus('The form could not deliver just now. Please email tidallchris2@gmail.com instead.', true)
+      } else {
+        setStatus('Something went wrong sending that. Please try again, or email tidallchris2@gmail.com.', true)
+      }
+    } finally {
+      contactForm.dataset.sending = 'false'
+      if (submit) {
+        submit.disabled = false
+        submit.textContent = label
+      }
+    }
   })
 }
 

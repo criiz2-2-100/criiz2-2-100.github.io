@@ -46,14 +46,17 @@
           </div>
 
           <form class="contact-form" id="contactForm" style="margin-top:2rem;display:grid;gap:1rem">
-            <label>Name<input type="text" name="name" required style="width:100%;padding:.7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)" /></label>
-            <label>Email<input type="email" name="email" required style="width:100%;padding:.7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)" /></label>
+            <label>Name<input type="text" name="name" required maxlength="120" autocomplete="name" style="width:100%;padding:.7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)" /></label>
+            <label>Email<input type="email" name="email" required maxlength="254" autocomplete="email" style="width:100%;padding:.7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)" /></label>
             <label>Project type
-              <select name="type" style="width:100%;padding:.7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)">
+              <select name="type" required style="width:100%;padding:.7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)">
                 <option>Generative AI app</option><option>Agentic system</option><option>Audio / DSP</option><option>Cloud &amp; DevOps</option><option>Other</option>
               </select>
             </label>
-            <label>Message<textarea name="message" rows="5" required style="width:100%;padding:.7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)"></textarea></label>
+            <label>Message<textarea name="message" rows="5" required minlength="5" maxlength="4000" style="width:100%;padding:.7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)"></textarea></label>
+            <div class="form-hp" aria-hidden="true">
+              <label>Website<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+            </div>
             <button type="submit" class="btn btn-primary" style="justify-self:start">Send message</button>
             <p id="formStatus" class="muted" role="status"></p>
           </form>
