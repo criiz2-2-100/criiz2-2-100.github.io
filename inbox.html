@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Owner-only inbox for 2-2-100 Entertainment." />
+    <title>Owner inbox — 2-2-100 Entertainment</title>
+    <script type="module" crossorigin src="/assets/inbox-RbyN2yU8.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/style-D_uQJIlj.js">
+    <link rel="stylesheet" crossorigin href="/assets/style-BYq0WiHA.css">
+    <link rel="stylesheet" crossorigin href="/assets/inbox-qac31mnM.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/index.html">2-2-100 <span>Entertainment</span></a>
+        <div class="inbox-head-actions">
+          <a href="/">Back to site</a>
+          <form class="inbox-signout" data-signout hidden>
+            <input type="hidden" name="returnTo" value="/" />
+            <button type="submit">Sign out</button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="inbox-shell">
+      <div class="inbox-wrap">
+        <div class="inbox-title-row">
+          <div>
+            <p class="eyebrow">Owner only</p>
+            <h1>Inbox</h1>
+            <p class="section-sub">Recent conversations and messages captured by Scratch.</p>
+          </div>
+          <div class="inbox-title-actions">
+            <span id="inboxViewer" class="inbox-viewer" hidden></span>
+            <button id="inboxRefresh" class="btn btn-ghost" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <p id="inboxStatus" class="inbox-status" role="status" aria-live="polite">Loading inbox…</p>
+
+        <section id="inboxAuth" class="inbox-auth" hidden>
+          <div class="inbox-auth-card">
+            <h2 id="inboxAuthTitle">Owner inbox</h2>
+            <p id="inboxAuthText" class="muted"></p>
+            <p id="inboxAuthViewer" class="inbox-auth-viewer" hidden></p>
+            <div class="inbox-auth-actions">
+              <a id="inboxSignIn" class="btn btn-primary" href="/auth/freebuff/signin?returnTo=/inbox">
+                Sign in with Freebuff
+              </a>
+              <button id="inboxRetry" class="btn btn-ghost" type="button" hidden>Try again</button>
+              <form class="inbox-signout" data-signout hidden>
+                <input type="hidden" name="returnTo" value="/" />
+                <button class="btn btn-ghost" type="submit">Sign out</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <div id="inboxApp" class="inbox-app" hidden>
+          <aside class="inbox-panel inbox-list-panel" aria-label="Conversations">
+            <div class="inbox-panel-head">
+              <strong>Conversations</strong>
+              <span id="inboxCount" class="muted"></span>
+            </div>
+            <div id="inboxList" class="inbox-list"></div>
+          </aside>
+          <section class="inbox-panel inbox-detail-panel" aria-label="Conversation">
+            <div id="inboxDetail" class="inbox-detail"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+  </body>
+</html>
