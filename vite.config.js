@@ -17,6 +17,7 @@ export default defineConfig({
         demo: resolve(root, 'demo.html'),
         gtrtone: resolve(root, 'gtrtone.html'),
         rallyupbots: resolve(root, 'rally-up-bots.html'),
+        rallydemo: resolve(root, 'rally-demo.html'),
         vivi: resolve(root, 'vivi.html'),
         mic: resolve(root, 'mic.html'),
         kindeaudit: resolve(root, 'kinde-audit.html'),
