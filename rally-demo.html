@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Interactive Rally Up Bots preview: six local-first Robos around a roundtable, with distinct personas and a scripted rally. The full console runs locally with Ollama."
+    />
+    <meta property="og:title" content="Rally Up Bots · Interactive Demo" />
+    <meta
+      property="og:description"
+      content="Pick a prompt and watch six Robos debate, challenge, and plan. A scripted browser preview of the local-first AI crew console."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://criiz2-2-100.github.io/rally-demo.html" />
+    <meta property="og:site_name" content="2-2-100 Entertainment LLC" />
+    <meta name="twitter:card" content="summary" />
+    <title>Rally Up Bots Demo · 2-2-100 Entertainment LLC</title>
+    <script type="module" crossorigin src="/assets/rallydemo-Bj72vqLl.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/style-C8O5EzXy.js">
+    <link rel="stylesheet" crossorigin href="/assets/style-BGdlM0x2.css">
+    <link rel="stylesheet" crossorigin href="/assets/rallydemo-B3J6F1mL.css">
+  </head>
+  <body class="demo-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/index.html">2-2-100 <span>Entertainment</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="navLinks">
+          <a href="/index.html">Home</a>
+          <a href="/services.html">Services</a>
+          <a href="/work.html" class="active">Work</a>
+          <a href="/about.html">About</a>
+          <a href="/contact.html" class="nav-cta">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="demo-hero">
+        <div class="container">
+          <p class="eyebrow">Interactive preview · Agentic AI</p>
+          <h1>Six Robos. One table.<br /><span class="grad">Your next move.</span></h1>
+          <p class="lead">
+            Rally Up Bots is a local-first crew console. Each Robo has a stable personality,
+            a job, and a seat at the roundtable. Pick a prompt below and watch them disagree,
+            check the work, and leave you with a plan.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#console">Open the roundtable</a>
+            <a class="btn btn-ghost" href="/rally-up-bots.html">Read the case study</a>
+          </div>
+          <p class="demo-disclaimer">
+            <span class="live-dot" aria-hidden="true"></span>
+            Scripted browser preview. No model calls and no install. The real console runs
+            locally with Ollama.
+          </p>
+        </div>
+      </section>
+
+      <section class="section demo-console-section" id="console">
+        <div class="container">
+          <div class="demo-shell">
+            <aside class="crew-panel" aria-label="On-deck Robos">
+              <div class="panel-label">
+                <span>On deck</span>
+                <span class="crew-count">06</span>
+              </div>
+              <div class="crew-list" id="crewList"></div>
+              <div class="dossier" id="crewDossier"></div>
+            </aside>
+
+            <div class="console">
+              <div class="console-bar">
+                <div class="console-id">
+                  <span class="console-glyph" aria-hidden="true">2</span>
+                  <div>
+                    <strong>RALLY 01</strong>
+                    <span>six-seat room · local demo</span>
+                  </div>
+                </div>
+                <div class="console-status">
+                  <span class="status-light" id="statusLight" aria-hidden="true"></span>
+                  <span id="rallyStatus">Ready</span>
+                  <button class="console-reset" id="resetRally" type="button">New rally</button>
+                </div>
+              </div>
+
+              <div class="stage" aria-label="Robos around the roundtable">
+                <div class="stage-grid" aria-hidden="true"></div>
+                <div class="stage-table">
+                  <span>2·2·100</span>
+                  <small>ROUNDTABLE</small>
+                </div>
+                <div class="stage-crew" id="stageCrew"></div>
+                <div class="stage-caption">
+                  <span>Click a Robo to read their dossier</span>
+                  <span class="stage-tag">SCRIPTED</span>
+                </div>
+              </div>
+
+              <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Rally conversation"></div>
+              <div class="typing-row" id="typingRow" hidden>
+                <div class="typing-bubble">
+                  <span class="typing-name" id="typingName">Robo</span>
+                  <span class="typing-dots" aria-label="Typing"><i></i><i></i><i></i></span>
+                </div>
+              </div>
+
+              <div class="prompt-area">
+                <p class="prompt-label">Try a rally</p>
+                <div class="prompt-chips">
+                  <button type="button" class="prompt-chip" data-prompt="launch">Plan the launch</button>
+                  <button type="button" class="prompt-chip" data-prompt="review">Review this page</button>
+                  <button type="button" class="prompt-chip" data-prompt="next">What should we build next?</button>
+                </div>
+                <form class="prompt-form" id="promptForm">
+                  <label class="sr-only" for="promptInput">Ask the crew</label>
+                  <input
+                    id="promptInput"
+                    name="prompt"
+                    type="text"
+                    autocomplete="off"
+                    maxlength="180"
+                    placeholder="Ask the crew something…"
+                  />
+                  <button type="submit" class="prompt-send" aria-label="Send prompt">↑</button>
+                </form>
+                <p class="prompt-foot">Demo responses are written in each Robo's voice. They are not live model output.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Under the hood</p>
+            <h2>Personality with receipts.</h2>
+            <p class="section-sub">
+              The roundtable is the fun part. The controls are the product: every Robo has a
+              stable core, every job leaves a trail, and the dangerous tools stay behind a gate.
+            </p>
+          </header>
+          <div class="grid cards demo-features">
+            <article class="card">
+              <div class="card-icon">◎</div>
+              <h3>Stable personas</h3>
+              <p>
+                Temperament, voice, likes, dislikes, and a working habit are part of the Robo's
+                core. Growth adds earned skills; it does not rewrite who they are.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-icon">▣</div>
+              <h3>Autopilot with brakes</h3>
+              <p>
+                A job can plan, act, read the result back, and stop at partial. Shell access
+                needs a second opt-in, and every action lands in the audit log.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-icon">⌂</div>
+              <h3>Yours, locally</h3>
+              <p>
+                Run the console and models on your own machine with Ollama. No cloud account,
+                no per-seat meter, and no one else holding the room history.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="run">
+        <div class="container run-layout">
+          <div>
+            <p class="eyebrow">Run the real thing</p>
+            <h2>The demo is scripted. The app is not.</h2>
+            <p class="lead">
+              Rally Up Bots is a local-first console backed by your own Ollama models. Clone the
+              repo, install, and bring your own model. The first run stays read-only until you
+              arm a tool.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://github.com/criiz2-2-100/huddle" target="_blank" rel="noopener">
+                View on GitHub
+              </a>
+              <a class="btn btn-ghost" href="/rally-up-bots.html">Back to case study</a>
+            </div>
+          </div>
+          <div class="run-card">
+            <div class="run-card-head">
+              <span>Quick start</span>
+              <span class="run-tag">macOS · Node 18+</span>
+            </div>
+            <pre><code>git clone https://github.com/criiz2-2-100/huddle.git
+cd huddle
+npm install
+npm run dev</code></pre>
+            <p>
+              Install <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> and
+              pull a model first. The console will show you which models are available.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2-2-100 Entertainment LLC. Built with care in Tacoma, WA.</p>
+      </div>
+    </footer>
+
+  </body>
+</html>
