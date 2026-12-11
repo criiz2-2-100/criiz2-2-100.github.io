@@ -839,10 +839,6 @@
   .crew-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .dossier {
-    display: none;
-  }
 }
 
 @media (max-width: 760px) {
@@ -922,7 +918,7 @@
   }
 
   .stage-caption {
-    font-size: 0.55rem;
+    font-size: 0.65rem;
   }
 
   .prompt-area {

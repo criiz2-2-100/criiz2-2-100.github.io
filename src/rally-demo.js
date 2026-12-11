@@ -249,7 +249,7 @@ function crewButton(robo) {
 
 function stageButton(robo) {
   return `
-    <button class="stage-robo stage-${robo.id}" type="button" data-robo="${robo.id}" aria-label="Select ${robo.name}, ${robo.role}" style="--robo:${robo.color}">
+    <button class="stage-robo stage-${robo.id}" type="button" data-robo="${robo.id}" aria-label="Select ${robo.name}, ${robo.role}" aria-pressed="false" style="--robo:${robo.color}">
       <span class="stage-avatar">${avatarMarkup(robo)}</span>
       <span class="stage-name">${robo.name}</span>
     </button>
@@ -277,7 +277,9 @@ function selectRobo(id) {
     button.setAttribute('aria-pressed', String(active))
   })
   STAGE_CREW.querySelectorAll('[data-robo]').forEach((button) => {
-    button.classList.toggle('is-active', button.dataset.robo === id)
+    const active = button.dataset.robo === id
+    button.classList.toggle('is-active', active)
+    button.setAttribute('aria-pressed', String(active))
   })
   DOSSIER.innerHTML = `
     <div class="dossier-head">
