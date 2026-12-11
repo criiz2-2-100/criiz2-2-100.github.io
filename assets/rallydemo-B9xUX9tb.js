@@ -39,11 +39,11 @@ import"./style-C8O5EzXy.js";var e=[{id:`deuce`,name:`DEUCE`,glyph:`2`,color:`#3e
       <span class="crew-arrow" aria-hidden="true">›</span>
     </button>
   `}function b(e){return`
-    <button class="stage-robo stage-${e.id}" type="button" data-robo="${e.id}" aria-label="Select ${e.name}, ${e.role}" style="--robo:${e.color}">
+    <button class="stage-robo stage-${e.id}" type="button" data-robo="${e.id}" aria-label="Select ${e.name}, ${e.role}" aria-pressed="false" style="--robo:${e.color}">
       <span class="stage-avatar">${v(e)}</span>
       <span class="stage-name">${e.name}</span>
     </button>
-  `}function x(){r.innerHTML=e.map(y).join(``),i.innerHTML=e.map(b).join(``),r.querySelectorAll(`[data-robo]`).forEach(e=>{e.addEventListener(`click`,()=>S(e.dataset.robo))}),i.querySelectorAll(`[data-robo]`).forEach(e=>{e.addEventListener(`click`,()=>S(e.dataset.robo))})}function S(e){let n=t[e];n&&(r.querySelectorAll(`[data-robo]`).forEach(t=>{let n=t.dataset.robo===e;t.classList.toggle(`is-active`,n),t.setAttribute(`aria-pressed`,String(n))}),i.querySelectorAll(`[data-robo]`).forEach(t=>{t.classList.toggle(`is-active`,t.dataset.robo===e)}),a.innerHTML=`
+  `}function x(){r.innerHTML=e.map(y).join(``),i.innerHTML=e.map(b).join(``),r.querySelectorAll(`[data-robo]`).forEach(e=>{e.addEventListener(`click`,()=>S(e.dataset.robo))}),i.querySelectorAll(`[data-robo]`).forEach(e=>{e.addEventListener(`click`,()=>S(e.dataset.robo))})}function S(e){let n=t[e];n&&(r.querySelectorAll(`[data-robo]`).forEach(t=>{let n=t.dataset.robo===e;t.classList.toggle(`is-active`,n),t.setAttribute(`aria-pressed`,String(n))}),i.querySelectorAll(`[data-robo]`).forEach(t=>{let n=t.dataset.robo===e;t.classList.toggle(`is-active`,n),t.setAttribute(`aria-pressed`,String(n))}),a.innerHTML=`
     <div class="dossier-head">
       <span class="dossier-orb" style="--robo:${n.color}"></span>
       <div>
