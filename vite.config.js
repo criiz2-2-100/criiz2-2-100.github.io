@@ -15,6 +15,7 @@ export default defineConfig({
         inbox: resolve(root, 'inbox.html'),
         blog: resolve(root, 'blog.html'),
         demo: resolve(root, 'demo.html'),
+        demos: resolve(root, 'demos.html'),
         gtrtone: resolve(root, 'gtrtone.html'),
         rallyupbots: resolve(root, 'rally-up-bots.html'),
         rallydemo: resolve(root, 'rally-demo.html'),

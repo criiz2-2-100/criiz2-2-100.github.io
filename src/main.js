@@ -119,11 +119,22 @@ if (contactForm) {
   })
 }
 
-// Highlight the active nav link for the current page.
-const path = (location.pathname.split('/').pop() || 'index.html').toLowerCase()
+// Add the project demos link to every nav that does not have it in the HTML yet.
+if (links && !links.querySelector('a[href="/demos.html"]')) {
+  const demoLink = document.createElement('a')
+  demoLink.href = '/demos.html'
+  demoLink.textContent = 'Demos'
+  const workLink = links.querySelector('a[href="/work.html"]')
+  if (workLink) workLink.after(demoLink)
+  else links.prepend(demoLink)
+}
+
+// Highlight the active nav link for the current page (works on /page and /page.html).
+const normalizePath = (value) => (value || '').replace(/\.html?$/i, '').replace(/^\/+|\/+$/g, '') || 'index'
+const path = normalizePath(location.pathname.split('/').pop() || '')
 links?.querySelectorAll('a').forEach((a) => {
-  const href = (a.getAttribute('href') || '').split('/').pop().toLowerCase()
-  if (href === path || (path === '' && href === 'index.html') || (path === 'index.html' && href === '')) {
-    a.classList.add('active')
-  }
+  const rawHref = a.getAttribute('href') || ''
+  if (/^https?:/i.test(rawHref)) return
+  const href = normalizePath(rawHref.split('/').pop() || '')
+  if (href === path) a.classList.add('active')
 })

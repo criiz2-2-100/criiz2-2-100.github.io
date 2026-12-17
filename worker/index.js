@@ -31,6 +31,7 @@ const CONTACT_PER_IP_DAY = 20
 const CONTACT_GLOBAL_DAY = 100
 const PROJECT_TYPES = ['Generative AI app', 'Agentic system', 'Audio / DSP', 'Cloud & DevOps', 'Other']
 const INBOX_LIMIT = 50
+const STATIC_ALLOWED_ORIGINS = new Set(['https://criiz2-2-100.github.io'])
 
 function providerName(env) {
   const requested = String(env.CHAT_PROVIDER || '').trim().toLowerCase()
@@ -209,16 +210,46 @@ function normalizeOrigin(value) {
   }
 }
 
-// The site's own origin is always allowed; ALLOWED_ORIGINS adds custom domains.
+// The site's own origin is always allowed; the GitHub Pages mirror and
+// ALLOWED_ORIGINS add custom domains.
 function isAllowedOrigin(request, env) {
   const origin = normalizeOrigin(request.headers.get('origin'))
   if (!origin) return false
   if (origin === new URL(request.url).origin) return true
+  if (STATIC_ALLOWED_ORIGINS.has(origin)) return true
   return String(env.ALLOWED_ORIGINS || '')
     .split(',')
     .map((item) => normalizeOrigin(item.trim()))
     .filter(Boolean)
     .includes(origin)
+}
+
+function withCors(request, env, response) {
+  const origin = normalizeOrigin(request.headers.get('origin'))
+  if (!origin || !isAllowedOrigin(request, env)) return response
+  const headers = new Headers(response.headers)
+  headers.set('access-control-allow-origin', origin)
+  headers.set('vary', 'Origin')
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  })
+}
+
+function handleOptions(request, env) {
+  const origin = normalizeOrigin(request.headers.get('origin'))
+  if (!origin || !isAllowedOrigin(request, env)) return json({ error: 'origin_not_allowed' }, 403)
+  return new Response(null, {
+    status: 204,
+    headers: {
+      'access-control-allow-origin': origin,
+      'access-control-allow-methods': 'POST, OPTIONS',
+      'access-control-allow-headers': 'content-type',
+      'access-control-max-age': '86400',
+      vary: 'Origin',
+    },
+  })
 }
 
 function cleanSessionId(value) {
@@ -871,20 +902,22 @@ async function handleRequest(request, env) {
   }
 
   if (url.pathname === '/api/chat') {
+    if (request.method === 'OPTIONS') return handleOptions(request, env)
     try {
-      return await handleChat(request, env)
+      return withCors(request, env, await handleChat(request, env))
     } catch (error) {
       console.error('chat handler failed', error && error.message)
-      return json({ error: 'server_error' }, 500)
+      return withCors(request, env, json({ error: 'server_error' }, 500))
     }
   }
 
   if (url.pathname === '/api/contact') {
+    if (request.method === 'OPTIONS') return handleOptions(request, env)
     try {
-      return await handleContact(request, env)
+      return withCors(request, env, await handleContact(request, env))
     } catch (error) {
       console.error('contact handler failed', error && error.message)
-      return json({ error: 'server_error' }, 500)
+      return withCors(request, env, json({ error: 'server_error' }, 500))
     }
   }
 

@@ -1,6 +1,8 @@
 import './chat-widget.css'
 
 const SESSION_KEY = 'fb_chat_session'
+const PRODUCTION_API = 'https://2-2-100-entertainment-4dco7u.freebuff.site'
+const API_BASE = /\.github\.io$/i.test(location.hostname) ? PRODUCTION_API : ''
 const GREETING =
   "Hey, I'm Scratch — the record-spinning assistant for 2-2-100 Entertainment. Ask me about what we build, our projects, or starting one."
 const DEFAULT_SUGGESTIONS = ['What do you build?', 'Tell me about GTRTONE', 'How do I start a project?']
@@ -26,6 +28,7 @@ const PAGE_SUGGESTIONS = {
   '/blog': ['What do you write about?', 'Tell me about the HUDDLE post', 'Can you build an agent system?'],
   '/contact': ['How do I start a project?', 'What are the engagement models?', 'What services do you offer?'],
   '/demo': ['What can Scratch do?', 'What does 2-2-100 build?', 'How do I start a project?'],
+  '/demos': ['Show me the Studio Cam demo', 'Which projects have demos?', 'Tell me about Machine Musician'],
 }
 
 function suggestionsForPath() {
@@ -51,7 +54,7 @@ function getSessionId() {
 }
 
 async function ask(messages) {
-  const res = await fetch('/api/chat', {
+  const res = await fetch(`${API_BASE}/api/chat`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ sessionId: getSessionId(), page: location.pathname, messages }),

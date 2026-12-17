@@ -118,6 +118,9 @@ body {
 
 /* Case-study demo link */
 .demo-link-note { margin: 1rem 0 0; color: var(--muted); font-size: .9rem; }
+.project-actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.project-demo { color: var(--accent-2); font-size: .84rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.project-demo:hover { text-decoration: underline; }
 
 /* Contact */
 .contact { max-width: 640px; }

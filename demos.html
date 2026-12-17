@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Small interactive browser demos for 2-2-100 Entertainment projects — scripted previews with sample data. Sonic Chroma is not included." />
+    <meta property="og:title" content="Project Demos · 2-2-100 Entertainment LLC" />
+    <meta property="og:description" content="Small scripted browser previews for 17 projects. Sample data only, no live model or client systems." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="2-2-100 Entertainment LLC" />
+    <meta name="twitter:card" content="summary" />
+    <title>Project Demos · 2-2-100 Entertainment LLC</title>
+  </head>
+  <body class="demos-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/index.html">2-2-100 <span>Entertainment</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+          <a href="/index.html">Home</a>
+          <a href="/services.html">Services</a>
+          <a href="/work.html">Work</a>
+          <a href="/demos.html">Demos</a>
+          <a href="/about.html">About</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/contact.html" class="nav-cta">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="demos-hero">
+        <div class="container">
+          <p class="eyebrow">Project demos</p>
+          <h1>Small demos. <span class="grad">Real interactions.</span></h1>
+          <p class="lead">
+            Try a compact browser preview for every shipped project except Sonic Chroma, the visualizer.
+            Every demo runs on sample data or scripted replies — no live model, audio engine, or client system is connected.
+          </p>
+          <div class="demos-hero-pills">
+            <span>17 projects</span>
+            <span>No sign-in</span>
+            <span>Sample data only</span>
+            <span>Visualizer excluded</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="demos-section">
+        <div class="container demo-layout">
+          <aside class="demo-rail" aria-label="Choose a project demo">
+            <div class="demo-rail-head"><span>PROJECTS</span><span id="demoCount">17</span></div>
+            <nav class="demo-nav-list" id="demoNav"></nav>
+          </aside>
+          <div class="demo-panel" id="demoPanel" aria-live="polite">
+            <noscript><p style="padding:1.5rem">Enable JavaScript to use the interactive demos.</p></noscript>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2-2-100 Entertainment LLC. Built with care in Tacoma, WA.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/demos.js"></script>
+  </body>
+</html>
