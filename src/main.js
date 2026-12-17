@@ -45,6 +45,7 @@ if (workGrid && workFilters) {
 }
 
 // Contact form -> worker (stored in D1, announced in Discord).
+const CONTACT_API = /\.github\.io$/i.test(location.hostname) ? 'https://2-2-100-entertainment-4dco7u.freebuff.site' : ''
 const contactForm = document.getElementById('contactForm')
 if (contactForm) {
   const status = document.getElementById('formStatus')
@@ -86,7 +87,7 @@ if (contactForm) {
     setStatus('Sending your message…')
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(`${CONTACT_API}/api/contact`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(payload),
