@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Audio Analysis Plates — six spectrogram, waveform, MFCC recurrence, and chroma plates per audio file with a JSON manifest and HTML gallery. Case study." />
+    <meta property="og:title" content="Audio Analysis Plates · 2-2-100 Entertainment LLC" />
+    <meta property="og:description" content="An audio analysis tool that renders six inspection views per file with measured levels, a JSON manifest, and a browser gallery." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="2-2-100 Entertainment LLC" />
+    <meta name="twitter:card" content="summary" />
+    <title>Audio Analysis Plates · 2-2-100 Entertainment LLC</title>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"CreativeWork","name":"Audio Analysis Plates","creator":{"@type":"Person","name":"Christopher Crawford"},"description":"An audio analysis tool producing spectrogram, mel, waveform, recurrence, and chroma plates plus a JSON manifest and gallery."}
+    </script>
+    <script type="module" crossorigin src="/assets/style-C8O5EzXy.js"></script>
+    <script type="module" crossorigin src="/assets/main-nzL95UqE.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-BGdlM0x2.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-JJMOTOPU.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/index.html">2-2-100 <span>Entertainment</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+          <a href="/index.html">Home</a>
+          <a href="/services.html">Services</a>
+          <a href="/work.html">Work</a>
+          <a href="/about.html">About</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/contact.html" class="nav-cta">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="section">
+        <div class="container" style="max-width:800px">
+          <p class="eyebrow">Case Study · Audio / Python</p>
+          <h1 style="font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;margin:.25rem 0 1rem">Audio Analysis Plates</h1>
+          <p class="section-sub">An audio analysis tool that renders the same six inspection views for every file and collects them into a browsable gallery, with a JSON record of measured levels for each track.</p>
+          <div class="hero-actions" style="margin-top:1.5rem">
+            <a class="btn btn-ghost" href="/work.html">← Back to work</a>
+          </div>
+
+          <h2 style="margin-top:2.5rem">The six plates</h2>
+          <ul class="certs">
+            <li><strong>Spectrogram</strong> — linear-frequency magnitude spectrogram in dB</li>
+            <li><strong>Mel</strong> — 128-band mel spectrogram in dB</li>
+            <li><strong>Bands</strong> — 28 mel bands, each normalized to itself and quantized for a blocky energy plate</li>
+            <li><strong>Waveform</strong> — per-column RMS envelope drawn as a glowing band</li>
+            <li><strong>Recurrence</strong> — cosine self-similarity between MFCC frames, with repeats as bright off-diagonal blocks</li>
+            <li><strong>Chroma</strong> — energy folded onto the twelve pitch classes</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Outputs</h2>
+          <ul class="certs">
+            <li>Per file: six PNG plates, a combined 1200×1080 <span class="muted">full_analysis.png</span>, and <span class="muted">analysis.json</span></li>
+            <li>The JSON records duration, peak and RMS dBFS, spectral centroid, onsets, and a <span class="muted">near_silent</span> flag when a file peaks below −40 dBFS</li>
+            <li>A generated <span class="muted">visualizations/index.html</span> gallery and <span class="muted">manifest.json</span> collect every result</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Engineering</h2>
+          <ul class="certs">
+            <li>Python with NumPy, SciPy, Matplotlib, and SoundFile, using the magma colormap on black</li>
+            <li>Spectrogram contrast is clipped to the 3rd–99.5th percentile of each plate so a wide noise floor does not flatten it</li>
+            <li>Run it on specific audio files or the default WAV folder, with an optional output directory</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Tech</h2>
+          <div class="chips" style="margin-top:.75rem">
+            <span>Python</span><span>NumPy</span><span>SciPy</span><span>Matplotlib</span><span>SoundFile</span><span>Audio Analysis</span><span>MFCC</span><span>Chroma</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container"><p>© 2-2-100 Entertainment LLC. Built with care in Tacoma, WA.</p></div></footer>
+  </body>
+</html>

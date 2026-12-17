@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Studio Cam — a macOS capture app that records 1080p camera video with Logic Pro audio from a Core Audio process tap. Case study." />
+    <meta property="og:title" content="Studio Cam · 2-2-100 Entertainment LLC" />
+    <meta property="og:description" content="A macOS app that records 1080p camera video with Logic Pro audio straight from a Core Audio process tap — no virtual audio cables." />
+    <meta property="og:type" content="article" />
+    <title>Studio Cam · 2-2-100 Entertainment LLC</title>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"CreativeWork","name":"Studio Cam","creator":{"@type":"Person","name":"Christopher Crawford"},"description":"A macOS capture app that records camera video with Logic Pro audio from a Core Audio process tap."}
+    </script>
+    <script type="module" crossorigin src="/assets/style-C8O5EzXy.js"></script>
+    <script type="module" crossorigin src="/assets/main-nzL95UqE.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-BGdlM0x2.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-JJMOTOPU.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/index.html">2-2-100 <span>Entertainment</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+          <a href="/index.html">Home</a>
+          <a href="/services.html">Services</a>
+          <a href="/work.html">Work</a>
+          <a href="/about.html">About</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/contact.html" class="nav-cta">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="section">
+        <div class="container" style="max-width:800px">
+          <p class="eyebrow">Case Study · macOS / Swift</p>
+          <h1 style="font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;margin:.25rem 0 1rem">Studio Cam</h1>
+          <p class="section-sub">A small Mac app that shows your camera and records video with Logic Pro audio. No virtual audio cables are needed — the sound comes directly from Logic Pro. Each take is saved as one H.264/AAC MP4.</p>
+          <div class="hero-actions" style="margin-top:1.5rem">
+            <a class="btn btn-ghost" href="/work.html">← Back to work</a>
+          </div>
+
+          <h2 style="margin-top:2.5rem">What it does</h2>
+          <ul class="certs">
+            <li>Previews the camera at 1080p and records up to 30 fps with one Record button or Command-R</li>
+            <li>Captures stereo audio only from Logic Pro through a Core Audio process tap — no virtual audio cables and no microphone capture</li>
+            <li>Writes H.264 video and 48 kHz stereo AAC audio into one MP4 saved to <span class="muted">~/Movies/Studio Cam</span></li>
+            <li>Shows Logic Pro sound state and level, with camera selection, mirroring, permission and reconnect flows, Play, and Show in Finder</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">How the recording works</h2>
+          <ul class="certs">
+            <li>SwiftUI interface with an AppKit camera preview and AVFoundation capture</li>
+            <li>A lock-free ring buffer carries stereo float audio from the process tap to the recorder</li>
+            <li>Host-clock timestamps align both streams: AVAssetWriter starts on the first camera frame, waits for video before audio, fills short gaps with silence, and resamples or trims drift</li>
+            <li>A synthetic recorder self-test checks MP4 writing, resampling, gap filling, video-only takes, and A/V timing with ffprobe</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Notes</h2>
+          <p class="muted">Studio Cam captures Logic Pro only, not system sound from other apps. It needs macOS 15 or later and is ad-hoc signed, so another Mac may ask you to right-click the app and choose Open.</p>
+
+          <h2 style="margin-top:2rem">Tech</h2>
+          <div class="chips" style="margin-top:.75rem">
+            <span>Swift</span><span>SwiftUI</span><span>AppKit</span><span>AVFoundation</span><span>Core Audio Process Tap</span><span>AVAssetWriter</span><span>H.264 / AAC</span><span>XcodeGen</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container"><p>© 2-2-100 Entertainment LLC. Built with care in Tacoma, WA.</p></div></footer>
+  </body>
+</html>

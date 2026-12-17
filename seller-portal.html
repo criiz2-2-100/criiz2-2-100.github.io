@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Seller Portal — customer-facing stock visibility with at-risk alerts and available-to-promise calculations. Case study." />
+    <meta property="og:title" content="Seller Portal · 2-2-100 Entertainment LLC" />
+    <meta property="og:description" content="A customer-facing stock portal that shows on hand, allocated, available, inbound, and demand — and tells each buyer what is at risk and why." />
+    <meta property="og:type" content="article" />
+    <title>Seller Portal · 2-2-100 Entertainment LLC</title>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"CreativeWork","name":"Seller Portal","creator":{"@type":"Person","name":"Christopher Crawford"},"description":"A customer-facing stock portal with available-to-promise readouts and at-risk explanations."}
+    </script>
+    <script type="module" crossorigin src="/assets/style-C8O5EzXy.js"></script>
+    <script type="module" crossorigin src="/assets/main-nzL95UqE.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-BGdlM0x2.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-JJMOTOPU.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/index.html">2-2-100 <span>Entertainment</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+          <a href="/index.html">Home</a>
+          <a href="/services.html">Services</a>
+          <a href="/work.html">Work</a>
+          <a href="/about.html">About</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/contact.html" class="nav-cta">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="section">
+        <div class="container" style="max-width:800px">
+          <p class="eyebrow">Case Study · Client Portal</p>
+          <h1 style="font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;margin:.25rem 0 1rem">Seller Portal</h1>
+          <p class="section-sub">A customer-facing stock portal for a supplier's accounts. Each customer sees on hand, allocated, available, shipped, inbound, 30-day demand, and what is at risk and why — so a buyer can answer "will I have enough, and when?" without emailing their account manager.</p>
+          <div class="hero-actions" style="margin-top:1.5rem">
+            <a class="btn btn-ghost" href="/work.html">← Back to work</a>
+          </div>
+
+          <h2 style="margin-top:2.5rem">What it does</h2>
+          <ul class="certs">
+            <li>Per-product readouts: on hand, allocated, available, in transit, inbound purchase orders with dates, safety stock, lead time, 30-day demand, and days of cover</li>
+            <li>At risk, Watch, or Covered verdicts computed from demand, inbound arrivals, allocation, safety stock, and replenishment lead, with the numbers behind each reason in the line drawer</li>
+            <li>Account details, shipments, filters, and CSV export of the filtered table</li>
+            <li>Two demo company skins from one codebase, switched in the sidebar or with a query parameter</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Engineering</h2>
+          <ul class="certs">
+            <li>Template with one brand file, one data file, and one shared app; no build step, dependencies, or network calls</li>
+            <li>Brand presets hold names, colors, copy, login details, support email, and API endpoint; CSS custom properties drive the theme</li>
+            <li><span class="muted">PortalData.load(brand)</span> is the single data seam; point <span class="muted">brand.api.endpoint</span> at a JSON service to connect real data</li>
+            <li>The demo sign-in is a front-end gate, not authentication; replace it with real SSO or session auth before attaching real customer data</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Tech</h2>
+          <div class="chips" style="margin-top:.75rem">
+            <span>Vanilla JavaScript</span><span>HTML / CSS</span><span>CSS Custom Properties</span><span>JSON Adapter</span><span>CSV Export</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container"><p>© 2-2-100 Entertainment LLC. Built with care in Tacoma, WA.</p></div></footer>
+  </body>
+</html>

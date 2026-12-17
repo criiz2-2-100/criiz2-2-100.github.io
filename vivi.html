@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Vivi — a floating desktop AI companion running on a local model. Case study." />
+    <meta name="description" content="Vivi — a local-first desktop AI companion with live voice, screen looks, accessibility grounding, gated computer control, and a privacy ledger. Case study." />
     <meta property="og:title" content="Vivi · 2-2-100 Entertainment LLC" />
-    <meta property="og:description" content="A floating AI companion that lives on your desktop." />
+    <meta property="og:description" content="A floating desktop AI companion running on local models, with screen understanding, live voice, and local memory." />
     <meta property="og:type" content="article" />
     <title>Vivi · 2-2-100 Entertainment LLC</title>
-    <script type="module" crossorigin src="/assets/style-D_uQJIlj.js"></script>
-    <script type="module" crossorigin src="/assets/main-BMHXVxu1.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/style-BYq0WiHA.css">
+    <script type="module" crossorigin src="/assets/style-C8O5EzXy.js"></script>
+    <script type="module" crossorigin src="/assets/main-nzL95UqE.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-BGdlM0x2.css">
     <link rel="stylesheet" crossorigin href="/assets/main-JJMOTOPU.css">
   </head>
   <body>
@@ -34,20 +34,32 @@
         <div class="container" style="max-width:800px">
           <p class="eyebrow">Case Study · Desktop AI</p>
           <h1 style="font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;margin:.25rem 0 1rem">Vivi</h1>
-          <p class="section-sub">A floating AI companion that lives on your desktop. A small animated face drifts above your other windows, reacts to how you talk to her, and chats through a model running locally on your own machine. No cloud, no account.</p>
+          <p class="section-sub">A floating AI companion that lives on your desktop. A small animated face drifts above your other windows, reacts to how you talk to her, and chats through a model running locally on your own machine — with opt-in cloud vision and voice when you choose.</p>
           <div class="hero-actions" style="margin-top:1.5rem">
             <a class="btn btn-ghost" href="/work.html">← Back to work</a>
           </div>
-          <h2 style="margin-top:2.5rem">Highlights</h2>
+
+          <h2 style="margin-top:2.5rem">What it does</h2>
           <ul class="certs">
-            <li>Transparent, frameless, always-on-top overlay window</li>
-            <li>Click to chat, drag to move the whole overlay</li>
-            <li>Local model inference — private by default</li>
-            <li>Animated face that reacts to conversation</li>
+            <li>Transparent, frameless, always-on-top Electron overlay with an animated Canvas2D face, drag-to-move, click-to-chat, proactive check-ins, and pointer-follow mode</li>
+            <li>Streaming chat through local Ollama, durable searchable chat history, live hands-free voice with Whisper transcription and sentence-streamed speech, and a packaged macOS DMG</li>
+            <li>Screen panel: look now, live watch that skips unchanged screens, on-screen ink, pinned notes, and accessibility-tree grounding onto real macOS controls</li>
+            <li>Gated computer control: one action at a time with a visible Stop button, step and time limits, hotkey stop, and no shell or password actions</li>
+            <li>Journal with notes, memories with receipts, privacy ledger, reversible action journal, teach-once skills, and a local agent mesh linking Vivi and Skvlly Bxy</li>
+            <li>Optional OpenRouter speech and Cloudflare Workers AI vision, both off by default and recorded in the privacy ledger</li>
           </ul>
+
+          <h2 style="margin-top:2rem">Engineering</h2>
+          <ul class="certs">
+            <li>Electron and Vue 3 front end with a Python Flask backend and atomic JSON persistence under <span class="muted">backend/data</span></li>
+            <li>Vision benchmark compares local vision models for JSON validity, point accuracy, and latency</li>
+            <li>Feature tests run over a throwaway data directory with stubbed model and network calls</li>
+            <li>The packaged macOS app carries its own backend and Python environment with no personal data; installed memories and chat history live in Application Support</li>
+          </ul>
+
           <h2 style="margin-top:2rem">Tech</h2>
           <div class="chips" style="margin-top:.75rem">
-            <span>Electron</span><span>Node.js</span><span>Local LLM</span><span>Desktop</span>
+            <span>Electron</span><span>Vue 3</span><span>Flask</span><span>Ollama</span><span>Whisper</span><span>Canvas2D</span><span>Vision Models</span><span>Accessibility Grounding</span><span>macOS DMG</span>
           </div>
         </div>
       </section>

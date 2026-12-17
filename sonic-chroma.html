@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sonic Chroma — deterministic, lyric-reactive music visualization from audio features, lyric alignment, and semantic analysis. Case study." />
+    <meta property="og:title" content="Sonic Chroma · 2-2-100 Entertainment LLC" />
+    <meta property="og:description" content="A lyric-reactive music visualization platform that turns audio, lyrics, and semantics into a repeatable visual identity." />
+    <meta property="og:type" content="article" />
+    <title>Sonic Chroma · 2-2-100 Entertainment LLC</title>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"CreativeWork","name":"Sonic Chroma","creator":{"@type":"Person","name":"Christopher Crawford"},"description":"A deterministic, lyric-reactive music visualization platform."}
+    </script>
+    <script type="module" crossorigin src="/assets/style-C8O5EzXy.js"></script>
+    <script type="module" crossorigin src="/assets/main-nzL95UqE.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-BGdlM0x2.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-JJMOTOPU.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/index.html">2-2-100 <span>Entertainment</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+          <a href="/index.html">Home</a>
+          <a href="/services.html">Services</a>
+          <a href="/work.html">Work</a>
+          <a href="/about.html">About</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/contact.html" class="nav-cta">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="section">
+        <div class="container" style="max-width:800px">
+          <p class="eyebrow">Case Study · Creative AI</p>
+          <h1 style="font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;margin:.25rem 0 1rem">Sonic Chroma</h1>
+          <p class="section-sub">A lyric-reactive music visualization platform. It fuses acoustic analysis, lyric alignment, and semantic interpretation into one visualization schema, so the same track gets the same visual identity every time.</p>
+          <div class="hero-actions" style="margin-top:1.5rem">
+            <a class="btn btn-ghost" href="/work.html">← Back to work</a>
+          </div>
+
+          <h2 style="margin-top:2.5rem">What it does</h2>
+          <ul class="certs">
+            <li>Extracts acoustic features with librosa: spectral centroid, rolloff, flux, MFCC, chroma, amplitude envelope, and beat and onset cues</li>
+            <li>Aligns lyrics to audio with heuristic or Whisper-assisted alignment, then parses words for phonetic and syllabic structure and semantic imagery</li>
+            <li>Fuses acoustic, phonetic, and semantic features into one vector mapped deterministically to color, motion, shape, and particle parameters</li>
+            <li>Uses a 124-icon SVG glyph library: a Python pipeline flattens SVG paths into normalized polylines and maps words to deterministic shape families</li>
+            <li>Real-time word-triggered rendering on Canvas2D and WebGL2, with a local fallback preset if the backend is offline</li>
+            <li>SHA-256 fingerprinting and a seeded PRNG guarantee repeatable output across reloads and backend restarts</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Engineering</h2>
+          <ul class="certs">
+            <li>Python Flask backend with WebSocket streaming and Gunicorn in Docker; Vue 3 and Vite front end</li>
+            <li>pytest reproducibility and shape-family tests plus <span class="muted">node:test</span> snapshot tests</li>
+            <li>Multi-stage Docker build with health check; Electron desktop packaging with a PyInstaller-bundled backend and DMG target</li>
+            <li>Provisional patent drafted for the lyric-reactive, deterministic visualization method</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Tech</h2>
+          <div class="chips" style="margin-top:.75rem">
+            <span>Python</span><span>Flask</span><span>librosa</span><span>Whisper</span><span>Transformers</span><span>Vue 3</span><span>Canvas2D</span><span>WebGL2</span><span>Docker</span><span>Electron</span><span>PyInstaller</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container"><p>© 2-2-100 Entertainment LLC. Built with care in Tacoma, WA.</p></div></footer>
+  </body>
+</html>

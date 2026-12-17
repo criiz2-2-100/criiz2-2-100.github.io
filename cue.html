@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cue — a live interview teleprompter that turns your own stories into short cue cards. Local AI by default. Case study." />
+    <meta property="og:title" content="Cue · 2-2-100 Entertainment LLC" />
+    <meta property="og:description" content="A live interview teleprompter that listens to the room, catches the question, and shows a cue card built from your own stories." />
+    <meta property="og:type" content="article" />
+    <title>Cue · 2-2-100 Entertainment LLC</title>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"CreativeWork","name":"Cue","creator":{"@type":"Person","name":"Christopher Crawford"},"description":"A live interview teleprompter with local AI cue cards built from a personal story bank."}
+    </script>
+    <script type="module" crossorigin src="/assets/style-C8O5EzXy.js"></script>
+    <script type="module" crossorigin src="/assets/main-nzL95UqE.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-BGdlM0x2.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-JJMOTOPU.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/index.html">2-2-100 <span>Entertainment</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+          <a href="/index.html">Home</a>
+          <a href="/services.html">Services</a>
+          <a href="/work.html">Work</a>
+          <a href="/about.html">About</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/contact.html" class="nav-cta">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="section">
+        <div class="container" style="max-width:800px">
+          <p class="eyebrow">Case Study · Local AI</p>
+          <h1 style="font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;margin:.25rem 0 1rem">Cue</h1>
+          <p class="section-sub">A live interview teleprompter. It listens to the room, catches the question, and shows a short cue card built from your own stories. Answer mode gives you one opening line and three bullets to speak from memory; Ask-them mode ranks two questions from your bank for the current topic.</p>
+          <div class="hero-actions" style="margin-top:1.5rem">
+            <a class="btn btn-ghost" href="/work.html">← Back to work</a>
+          </div>
+
+          <h2 style="margin-top:2.5rem">What it does</h2>
+          <ul class="certs">
+            <li>Answer mode streams one opening line and three bullets, capped at 10 words each, so you speak from memory instead of reading a script</li>
+            <li>Ask-them mode shows two questions from your bank ranked by the current topic; ⌘Q cycles them</li>
+            <li>Runs the answer model locally through Ollama by default, with optional Freebuff API support</li>
+            <li>Speech-to-text through AssemblyAI streaming, local whisper.cpp, or manual typed questions</li>
+            <li>Starts generating on the partial transcript, streams in two passes, and caches repeat questions</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Keeping answers grounded</h2>
+          <ul class="certs">
+            <li>Only your story bank enters the prompt, and output must match a constrained JSON schema</li>
+            <li>Any number that is not in the chosen stories is removed before the card appears</li>
+            <li>Stories and questions stay in a local JSON bank; transcripts and session logs stay in browser storage; audio is never stored</li>
+            <li>Hotkeys focus the question field, answer the last question, cycle questions, hide the card, and open a floating card window</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Engineering</h2>
+          <ul class="certs">
+            <li>React 19 and TypeScript front end, Bun server, Vite build, and SSE streaming</li>
+            <li>API routes for health, cue cards, bank, next question, speech token, and transcription</li>
+            <li>Presentation caveat: the floating card window is not reliably hidden from Mac screen shares; share one window or use a second display, and check interview rules first</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Tech</h2>
+          <div class="chips" style="margin-top:.75rem">
+            <span>React 19</span><span>TypeScript</span><span>Bun</span><span>Vite</span><span>Ollama</span><span>AssemblyAI</span><span>whisper.cpp</span><span>SSE</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container"><p>© 2-2-100 Entertainment LLC. Built with care in Tacoma, WA.</p></div></footer>
+  </body>
+</html>

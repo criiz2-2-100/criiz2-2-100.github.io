@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Club Desk — retention, campaigns, and an after-hours AI receptionist queue for a service club. Case study." />
+    <meta property="og:title" content="Club Desk · 2-2-100 Entertainment LLC" />
+    <meta property="og:description" content="A service-club back office over a 12,000-member book: retention scoring, automated campaigns, and an AI receptionist queue." />
+    <meta property="og:type" content="article" />
+    <title>Club Desk · 2-2-100 Entertainment LLC</title>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"CreativeWork","name":"Club Desk","creator":{"@type":"Person","name":"Christopher Crawford"},"description":"A service-club back office for retention, automated campaigns, and after-hours receptionist review."}
+    </script>
+    <script type="module" crossorigin src="/assets/style-C8O5EzXy.js"></script>
+    <script type="module" crossorigin src="/assets/main-nzL95UqE.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-BGdlM0x2.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-JJMOTOPU.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/index.html">2-2-100 <span>Entertainment</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+          <a href="/index.html">Home</a>
+          <a href="/services.html">Services</a>
+          <a href="/work.html">Work</a>
+          <a href="/about.html">About</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/contact.html" class="nav-cta">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="section">
+        <div class="container" style="max-width:800px">
+          <p class="eyebrow">Case Study · Client Portal</p>
+          <h1 style="font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;margin:.25rem 0 1rem">Club Desk</h1>
+          <p class="section-sub">A back office for a dealership service club with 12,000 paying members. It ranks members drifting toward a lapse, runs rule-based retention campaigns, and reviews what an after-hours AI receptionist booked, rescheduled, or escalated.</p>
+          <div class="hero-actions" style="margin-top:1.5rem">
+            <a class="btn btn-ghost" href="/work.html">← Back to work</a>
+          </div>
+
+          <h2 style="margin-top:2.5rem">What it does</h2>
+          <ul class="certs">
+            <li>Retention ranks members who are slipping weeks before renewal, with the reason, revenue at stake, and next action</li>
+            <li>Campaigns covers mileage and time reminders, declined-work follow-ups, seasonal offers, renewal, win-back, and onboarding, with audience size, message, schedule, and results</li>
+            <li>Receptionist shows the after-hours queue: what came in, what the AI did, the slots offered, and the transcript</li>
+            <li>Health scores are computed from visit rhythm, reminder engagement, declined work, unused benefits, and renewal proximity, then sorted by risk and renewal closeness</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Engineering</h2>
+          <ul class="certs">
+            <li>No build step, no dependencies, and no server: it runs from the file system or any static host</li>
+            <li>One seed generates a deterministic 12,000-member demo book through per-record PRNG streams; every count, dollar, and percentage is derived at render time</li>
+            <li>Versioned localStorage stores operator changes, with a Reset changes control</li>
+            <li><span class="muted">CDData.load()</span> is the single data seam, ready to swap for a real CRM fetch</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Tech</h2>
+          <div class="chips" style="margin-top:.75rem">
+            <span>Vanilla JavaScript</span><span>HTML / CSS</span><span>localStorage</span><span>Seeded PRNG</span><span>Data Visualization</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container"><p>© 2-2-100 Entertainment LLC. Built with care in Tacoma, WA.</p></div></footer>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="3PL Client Portal — multi-tenant inventory, shipments, orders, and rule-based exception alerts. Case study." />
+    <meta property="og:title" content="3PL Client Portal · 2-2-100 Entertainment LLC" />
+    <meta property="og:description" content="A config-driven client portal for a 3PL: stock, freight, orders, and exception alerts raised by rule." />
+    <meta property="og:type" content="article" />
+    <title>3PL Client Portal · 2-2-100 Entertainment LLC</title>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"CreativeWork","name":"3PL Client Portal","creator":{"@type":"Person","name":"Christopher Crawford"},"description":"A multi-tenant client portal for 3PL inventory, shipments, orders, and rule-based exception alerts."}
+    </script>
+    <script type="module" crossorigin src="/assets/style-C8O5EzXy.js"></script>
+    <script type="module" crossorigin src="/assets/main-nzL95UqE.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-BGdlM0x2.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-JJMOTOPU.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/index.html">2-2-100 <span>Entertainment</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+          <a href="/index.html">Home</a>
+          <a href="/services.html">Services</a>
+          <a href="/work.html">Work</a>
+          <a href="/about.html">About</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/contact.html" class="nav-cta">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="section">
+        <div class="container" style="max-width:800px">
+          <p class="eyebrow">Case Study · Client Portal</p>
+          <h1 style="font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;margin:.25rem 0 1rem">3PL Client Portal</h1>
+          <p class="section-sub">A client-facing portal for a 3PL: what the client has in stock, where their freight is, and what has come off plan — with exception alerts raised by rule instead of by hand. One codebase serves many companies: each client is a branding config plus a data file.</p>
+          <div class="hero-actions" style="margin-top:1.5rem">
+            <a class="btn btn-ghost" href="/work.html">← Back to work</a>
+          </div>
+
+          <h2 style="margin-top:2.5rem">What a client sees</h2>
+          <ul class="certs">
+            <li>Overview with five readouts, the worst exceptions first, and every load in motion against its promise</li>
+            <li>Inventory showing on hand, allocated, available, and safety stock by SKU and site, including quantity promised to open orders</li>
+            <li>Shipments with promised vs current dates, milestones, tracking; orders with shipped and short lines; exceptions oldest first with owner and age</li>
+            <li>Each table exports to CSV exactly as filtered</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Exception engine</h2>
+          <ul class="certs">
+            <li>Nine rules: carrier hold, slipped ETA, no movement, past promise date, shipped short, out of stock, over-allocated, demand at risk, and reported</li>
+            <li>Per-client thresholds live in config; when several rules fire on one load, the engine keeps the rule that best explains it</li>
+            <li>Clients can acknowledge an exception; acknowledgements are browser-local seen markers keyed to stable derived IDs</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Engineering</h2>
+          <ul class="certs">
+            <li>Add a client with two files — <span class="muted">config/tenants/&lt;id&gt;.json</span> and <span class="muted">data/&lt;id&gt;.json</span> — with no code fork and no build step</li>
+            <li>Set <span class="muted">data.href</span> to point at a real JSON endpoint with optional headers; no UI changes required</li>
+            <li>By design there is no sign-in, write-back, email, or SMS; put it behind SSO or a hosting auth layer and keep sending server-side</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Tech</h2>
+          <div class="chips" style="margin-top:.75rem">
+            <span>Vanilla JavaScript</span><span>HTML / CSS</span><span>JSON Config</span><span>Rule Engine</span><span>CSV Export</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container"><p>© 2-2-100 Entertainment LLC. Built with care in Tacoma, WA.</p></div></footer>
+  </body>
+</html>
