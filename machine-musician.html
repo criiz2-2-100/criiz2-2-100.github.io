@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Machine Musician — a real-time AI improvising partner built with C++20 and JUCE 8. Case study." />
+    <meta property="og:title" content="Machine Musician · 2-2-100 Entertainment LLC" />
+    <meta property="og:description" content="A real-time AI improvising partner that listens to mic, line, or MIDI input and plays along as up to six players." />
+    <meta property="og:type" content="article" />
+    <title>Machine Musician · 2-2-100 Entertainment LLC</title>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"CreativeWork","name":"Machine Musician","creator":{"@type":"Person","name":"Christopher Crawford"},"description":"A real-time AI improvising partner built with C++20 and JUCE 8."}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/index.html">2-2-100 <span>Entertainment</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+          <a href="/index.html">Home</a>
+          <a href="/services.html">Services</a>
+          <a href="/work.html">Work</a>
+          <a href="/about.html">About</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/contact.html" class="nav-cta">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="section">
+        <div class="container" style="max-width:800px">
+          <p class="eyebrow">Case Study · Audio / C++</p>
+          <h1 style="font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;margin:.25rem 0 1rem">Machine Musician</h1>
+          <p class="section-sub">An AI that plays along with you in real time. It listens to a microphone, line input, or MIDI controller, works out the pulse and tonal centre, and improvises alongside you on instruments of your choosing.</p>
+          <div class="hero-actions" style="margin-top:1.5rem">
+            <a class="btn btn-ghost" href="/work.html">← Back to work</a>
+          </div>
+
+          <h2 style="margin-top:2.5rem">What it does</h2>
+          <ul class="certs">
+            <li>Listens to live mic or line audio and MIDI, tracks tempo and key, waits a few bars, then enters</li>
+            <li>Runs up to six players (two by default), each with activity, density, out-of-key, reactiveness, loudness, register, listen-to, and follow/lead controls</li>
+            <li>Each player runs a listening → thinking → playing → resting state machine, leaves space between phrases, and eases off when you stop</li>
+            <li>Hosts VST3 and Audio Unit instruments per player; a built-in synth is available by default</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">How it listens</h2>
+          <ul class="certs">
+            <li>Spectral-flux onset detection and a harmonic-comb pitch follower run in real time with no allocation after prepare</li>
+            <li>A median-of-intervals tempo tracker and pitch histogram choose a scale that fits what it hears</li>
+            <li>MIDI inputs open on Start, with sample-accurate per-player delay lines that honour note offsets</li>
+            <li>Input mode cycles Mic + MIDI → Mic / line → MIDI only</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Engineering</h2>
+          <ul class="certs">
+            <li>C++20, JUCE 8.0.4, and CMake: one project builds the standalone macOS app plus AU and VST3 plugins</li>
+            <li>Plugin scanning runs on a background thread and caches results; each player hosts its own plugin instance and editor</li>
+            <li>Headless <span class="muted">--selftest</span> duet and <span class="muted">--render-ui</span> snapshot checks cover the engine and layout</li>
+            <li>Audio pitch tracking is monophonic and approximate by design; players listen to you, not yet to each other musically</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Tech</h2>
+          <div class="chips" style="margin-top:.75rem">
+            <span>C++20</span><span>JUCE 8</span><span>CMake</span><span>VST3</span><span>Audio Unit</span><span>CoreAudio</span><span>MIDI</span><span>Real-Time DSP</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container"><p>© 2-2-100 Entertainment LLC. Built with care in Tacoma, WA.</p></div></footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

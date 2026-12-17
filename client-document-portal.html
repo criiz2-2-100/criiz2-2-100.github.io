@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Client Document Portal — private upload links, automatic classification, missing-item chase, and ZIP handoff. Case study." />
+    <meta property="og:title" content="Client Document Portal · 2-2-100 Entertainment LLC" />
+    <meta property="og:description" content="A client-facing document portal with private upload links, automatic classification, missing-item chase, and ZIP handoff." />
+    <meta property="og:type" content="article" />
+    <title>Client Document Portal · 2-2-100 Entertainment LLC</title>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"CreativeWork","name":"Client Document Portal","creator":{"@type":"Person","name":"Christopher Crawford"},"description":"A dependency-free Node.js client document portal with private upload links, classification, and ZIP handoff."}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/index.html">2-2-100 <span>Entertainment</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+          <a href="/index.html">Home</a>
+          <a href="/services.html">Services</a>
+          <a href="/work.html">Work</a>
+          <a href="/about.html">About</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/contact.html" class="nav-cta">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="section">
+        <div class="container" style="max-width:800px">
+          <p class="eyebrow">Case Study · Client Portal</p>
+          <h1 style="font-size:clamp(2rem,5vw,3rem);letter-spacing:-0.03em;margin:.25rem 0 1rem">Client Document Portal</h1>
+          <p class="section-sub">A template for a client-facing document portal with four parts: a private upload link for each client, automatic file classification, a missing-item chase, and a complete-file ZIP handoff with a manifest.</p>
+          <div class="hero-actions" style="margin-top:1.5rem">
+            <a class="btn btn-ghost" href="/work.html">← Back to work</a>
+          </div>
+
+          <h2 style="margin-top:2.5rem">What it does</h2>
+          <ul class="certs">
+            <li>Each client gets a private bearer link and uploads files there with no account</li>
+            <li>The classifier sorts files by type from the name and, for text files, the content; low-confidence files go to staff review and staff corrections are kept</li>
+            <li>The checklist shows what is still missing; one click emails or queues the client a list of missing items and their upload link</li>
+            <li>One click builds a ZIP of every file grouped by type, with a <span class="muted">manifest.json</span> listing files and missing items</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Engineering</h2>
+          <ul class="certs">
+            <li>Plain Node.js 18 with no dependencies: custom routing, timing-safe staff auth, tokenized client links, filename sanitization, upload limits, and JSON file storage</li>
+            <li>Hand-written ZIP writer for handoffs; Dockerfile included</li>
+            <li>Categories, requirements, allowed extensions, and size limits live in <span class="muted">lib/config.js</span></li>
+            <li>Production notes: the mailer writes to <span class="muted">data/outbox/</span> until connected to a provider; replace the shared admin key with SSO, serve only over HTTPS, back up data, and add OCR and malware scanning before real client use</li>
+          </ul>
+
+          <h2 style="margin-top:2rem">Tech</h2>
+          <div class="chips" style="margin-top:.75rem">
+            <span>Node.js 18</span><span>Docker</span><span>JSON Storage</span><span>ZIP Writer</span><span>Data Classification</span><span>Email Stub</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container"><p>© 2-2-100 Entertainment LLC. Built with care in Tacoma, WA.</p></div></footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
